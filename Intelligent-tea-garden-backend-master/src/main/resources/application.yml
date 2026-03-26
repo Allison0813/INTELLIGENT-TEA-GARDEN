@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: IntelligenceTeaGarden-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/tea_garden_new?serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    hikari:
+      connection-timeout: 10000
+      validation-timeout: 3000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  session:
+    timeout: 86400
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+server:
+  port: 8089
+  address: 0.0.0.0
+  error:
+    include-stacktrace: always
+    include-message: always
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        domain: localhost
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDelete # 全局逻辑删除的实体字段名(since 3.3.0,配置后可以忽略不配置步骤2)
+      logic-delete-value: 1 # 逻辑已删除值(默认为 1)
+      logic-not-delete-value: 0 # 逻辑未删除值(默认为 0)
+
+#Ai密钥配置
+ai:
+  wenxin:
+    apiKey: nqDvl5k2ygnP0O2zX1U9fZ62
+    secretKey: Wf7r7eRgad51ug0KkMuqIbqRKhOYAq1A
+
+#物联网平台（即云端）的MQTT连接参数
+#iotConfig:
+#  broker: ssl://a1QM5GiwmYO.iot-as-mqtt.cn-shanghai.aliyuncs.com:443  # 格式：ssl://" + ${productKey} + ".iot-as-mqtt.cn-shanghai.aliyuncs.com" + ":" + port  ProductKey是产品的
+#  clientId: a1QM5GiwmYO.Java-backend|securemode=2,signmethod=hmacsha256,timestamp=1732260880540|
+#  username: Java-backend&a1QM5GiwmYO
+#  password: 741bf9eeea6a4210305f879c2290742b518392f07a904a7afb221c95adaabb5d
+#  topicFilter: /sys/a1QM5GiwmYO/Java-backend/thing/event/property/post
+iot:
+  broker: ssl://k1vyeQffZhy.iot-as-mqtt.cn-shanghai.aliyuncs.com:443  # 格式：ssl://" + ${productKey} + ".iot-as-mqtt.cn-shanghai.aliyuncs.com" + ":" + port  ProductKey是产品的
+  clientId: k1vyeQffZhy.explo|securemode=2,signmethod=hmacsha256,timestamp=1729644197781|
+  username: explo&k1vyeQffZhy
+  password: 497aca3cc6080c39bffa4e1c70655a649ab45ac3c8586e4976782a96dd358eb2
+  topicFilter: /sys/k1vyeQffZhy/explo/thing/event/property/post
+

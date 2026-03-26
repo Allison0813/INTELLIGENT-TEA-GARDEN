@@ -1,0 +1,29 @@
+/* @tailwind base; */
+/* @tailwind components; */
+
+
+/* @tailwind utilities; */
+
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@font-face {
+    font-family: 'Electronic';
+    src: url('./assets/fonts/FX-LED.ttf');
+}
+
+/* 在线链接服务仅供平台体验和调试使用，平台不承诺服务的稳定性，企业客户需下载字体包自行发布使用并做好备份。 */
+@font-face {
+  font-family: "alifont";src: url("./assets/fonts/GfeAVa7lZ4aU.woff2") format("woff2"),
+  url("./assets/fonts/GfeAVa7lZ4aU.woff") format("woff");
+  font-display: swap;
+}
+
+
+.text-gradient{
+    background-image: radial-gradient(circle at center, #6951e4,#0879e9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+

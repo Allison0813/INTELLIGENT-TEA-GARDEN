@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hhs.IntelligenceTeaGarden.mapper.SoilconditionMapper">
+
+    <resultMap id="BaseResultMap" type="com.hhs.IntelligenceTeaGarden.model.domain.Soilcondition">
+            <id property="teaGardenNo" column="tea_garden_no" jdbcType="BIGINT"/>
+            <result property="moisture" column="moisture" jdbcType="INTEGER"/>
+            <result property="nutrient" column="nutrient" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        tea_garden_no,moisture,nutrient
+    </sql>
+    <select id="selectSoilConditionByTno" resultType="com.hhs.IntelligenceTeaGarden.model.vo.SoilVO">
+        SELECT sc.moisture, sc.nutrient
+        FROM soilcondition sc
+                 INNER JOIN teagarden tg ON sc.tea_garden_no = tg.Tno
+        WHERE tg.Tno = #{Tno}
+    </select>
+</mapper>

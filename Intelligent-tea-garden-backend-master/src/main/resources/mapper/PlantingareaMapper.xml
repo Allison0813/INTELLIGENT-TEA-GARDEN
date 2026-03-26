@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hhs.IntelligenceTeaGarden.mapper.PlantingareaMapper">
+
+    <resultMap id="BaseResultMap" type="com.hhs.IntelligenceTeaGarden.model.domain.Plantingarea">
+            <id property="areaNo" column="area_no" jdbcType="BIGINT"/>
+            <result property="areaSize" column="area_size" jdbcType="INTEGER"/>
+            <result property="status" column="status" jdbcType="VARCHAR"/>
+            <result property="daysToPick" column="days_to_pick" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        area_no,area_size,status,
+        days_to_pick
+    </sql>
+</mapper>

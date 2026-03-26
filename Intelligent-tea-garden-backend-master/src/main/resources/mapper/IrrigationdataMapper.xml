@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hhs.IntelligenceTeaGarden.mapper.IrrigationdataMapper">
+
+    <resultMap id="BaseResultMap" type="com.hhs.IntelligenceTeaGarden.model.domain.Irrigationdata">
+            <id property="areaNo" column="area_no" jdbcType="BIGINT"/>
+            <result property="irrigationStatus" column="irrigation_status" jdbcType="TINYINT"/>
+            <result property="irrigationArea" column="irrigation_area" jdbcType="INTEGER"/>
+            <result property="flowRate" column="flow_rate" jdbcType="INTEGER"/>
+            <result property="pipePressure" column="pipe_pressure" jdbcType="INTEGER"/>
+            <result property="irrigationDuration" column="irrigation_duration" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        area_no,irrigation_status,irrigation_area,
+        flow_rate,pipe_pressure,irrigation_duration
+    </sql>
+    <select id="selectIrrigationDataByAreaNo" resultType="com.hhs.IntelligenceTeaGarden.model.vo.IrrigationDataVO">
+        SELECT
+            i.irrigation_status as irrigationStatus,
+            i.irrigation_area as irrigationArea,
+            i.flow_rate as flowRate,
+            i.pipe_pressure as pipePressure,
+            i.irrigation_duration as irrigationDuration
+        FROM
+            irrigationdata i
+        WHERE
+            i.area_no = #{AreaNo}
+    </select>
+</mapper>

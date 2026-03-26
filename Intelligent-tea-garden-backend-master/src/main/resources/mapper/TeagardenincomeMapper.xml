@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hhs.IntelligenceTeaGarden.mapper.TeagardenincomeMapper">
+
+    <resultMap id="BaseResultMap" type="com.hhs.IntelligenceTeaGarden.model.domain.Teagardenincome">
+            <id property="teaGardenNo" column="tea_garden_no" jdbcType="BIGINT"/>
+            <id property="incomeName" column="income_name" jdbcType="VARCHAR"/>
+            <result property="profit" column="profit" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        tea_garden_no,income_name,profit
+    </sql>
+    <select id="selectIncomeByTno" resultType="com.hhs.IntelligenceTeaGarden.model.vo.ProfitVO">
+        SELECT ti.income_name as incomeName, ti.profit
+        FROM teagardenincome ti
+        WHERE ti.tea_garden_no = #{Tno}
+    </select>
+</mapper>

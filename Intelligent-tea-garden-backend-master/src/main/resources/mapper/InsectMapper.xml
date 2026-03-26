@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hhs.IntelligenceTeaGarden.mapper.InsectMapper">
+
+    <resultMap id="BaseResultMap" type="com.hhs.IntelligenceTeaGarden.model.domain.Insect">
+            <id property="insectNo" column="insect_no" jdbcType="BIGINT"/>
+            <result property="insectName" column="insect_name" jdbcType="VARCHAR"/>
+            <result property="quantity" column="quantity" jdbcType="BIGINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        insect_no,insect_name,quantity
+    </sql>
+</mapper>

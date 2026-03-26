@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hhs.IntelligenceTeaGarden.mapper.TeagardenMapper">
+
+    <resultMap id="BaseResultMap" type="com.hhs.IntelligenceTeaGarden.model.domain.Teagarden">
+            <id property="tno" column="Tno" jdbcType="BIGINT"/>
+            <result property="tname" column="Tname" jdbcType="VARCHAR"/>
+            <result property="devicecount" column="Devicecount" jdbcType="BIGINT"/>
+            <result property="tsize" column="Tsize" jdbcType="INTEGER"/>
+            <result property="tmanager" column="Tmanager" jdbcType="VARCHAR"/>
+            <result property="toutput" column="Toutput" jdbcType="BIGINT"/>
+            <result property="tlocation" column="Tlocation" jdbcType="VARCHAR"/>
+            <result property="twaterlevel" column="Twaterlevel" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        Tno,Tname,Devicecount,Tsize,
+        Tmanager,Toutput,Tlocation,Twaterlevel
+    </sql>
+</mapper>
